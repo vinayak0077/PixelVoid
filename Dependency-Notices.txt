@@ -1,4 +1,4 @@
-PixelVoid 0.2.45 | Windows x64 normal Cargo dependencies
+PixelVoid 0.2.47 | Windows x64 normal Cargo dependencies
 Declared license expressions from pinned crate metadata. Numbers identify the accompanying text blocks.
 See the bundled ONNX Runtime and TinyAudio notices separately.
 

@@ -2,14 +2,28 @@ use super::*;
 use iced::widget::column;
 use std::collections::VecDeque;
 use std::time::SystemTime;
-// 128 px alpha masks from the supplied FileCrawler pack. Decode each
-// size-independent handle once. Folders do not enter the media cache.
-pub(super) fn folder_icon(name: &str, side: u16, active: bool) -> Element<'static, Msg> {
+// The software renderer samples a few texels per output pixel. A 128 px
+// outline can disappear between samples at sidebar size. Each role uses
+// the matching stroke weight from the supplied FileCrawler PNG set.
+#[derive(Clone, Copy)]
+pub(super) enum IconSize {
+    Sidebar,
+    List,
+    Grid,
+}
+pub(super) fn folder_icon(name: &str, size: IconSize, active: bool) -> Element<'static, Msg> {
     use std::sync::OnceLock;
-    const SIDE: usize = 128;
-    const AREA: usize = SIDE * SIDE;
-    const MASKS: &[u8; 8 * AREA] = include_bytes!("browser-icons.bin");
-    static ICONS: [OnceLock<w::image::Handle>; 16] = [const { OnceLock::new() }; 16];
+    const COUNT: usize = 8;
+    const SMALL: usize = 24 * 24 * COUNT;
+    const MEDIUM: usize = 40 * 40 * COUNT;
+    const MASKS: &[u8; SMALL + MEDIUM + 72 * 72 * COUNT] = include_bytes!("browser-icons.bin");
+    static ICONS: [OnceLock<w::image::Handle>; 3 * COUNT * 2] =
+        [const { OnceLock::new() }; 3 * COUNT * 2];
+    let (side, source, offset) = match size {
+        IconSize::Sidebar => (18u16, 24usize, 0),
+        IconSize::List => (36, 40, SMALL),
+        IconSize::Grid => (68, 72, SMALL + MEDIUM),
+    };
     let index = match name.to_ascii_lowercase().as_str() {
         "desktop" => 1,
         "downloads" => 2,
@@ -20,13 +34,14 @@ pub(super) fn folder_icon(name: &str, side: u16, active: bool) -> Element<'stati
         "onedrive" => 7,
         _ => 0,
     };
-    let img = ICONS[index * 2 + active as usize].get_or_init(|| {
+    let img = ICONS[(size as usize * COUNT + index) * 2 + active as usize].get_or_init(|| {
         let [r, g, b, _] = if active { CYAN } else { DIM }.into_rgba8();
-        let rgba = MASKS[index * AREA..(index + 1) * AREA]
+        let start = offset + index * source * source;
+        let rgba = MASKS[start..start + source * source]
             .iter()
             .flat_map(|&a| [r, g, b, a])
             .collect::<Vec<_>>();
-        w::image::Handle::from_rgba(SIDE as u32, SIDE as u32, rgba)
+        w::image::Handle::from_rgba(source as u32, source as u32, rgba)
     });
     w::image(img.clone()).width(side).height(side).into()
 }
@@ -299,11 +314,17 @@ impl App {
                     _ if !folder && profile::is_profile(path) => {
                         container(text("PV").color(CYAN)).center(Fill).into()
                     }
-                    _ if folder => {
-                        container(folder_icon(&name, if g.list { 36 } else { 68 }, false))
-                            .center(Fill)
-                            .into()
-                    }
+                    _ if folder => container(folder_icon(
+                        &name,
+                        if g.list {
+                            IconSize::List
+                        } else {
+                            IconSize::Grid
+                        },
+                        false,
+                    ))
+                    .center(Fill)
+                    .into(),
                     _ => container(text(if cached.is_some() { "—" } else { "…" }).color(DIM))
                         .center(Fill)
                         .into(),
@@ -472,4 +493,93 @@ fn cache_retains_only_visible_when_over_budget() {
     }
     g.reset();
     assert!(g.cache.is_empty());
+}
+
+#[test]
+fn sidebar_icon_strokes_at_desktop_scales() {
+    let labels = [
+        "Home",
+        "Desktop",
+        "Downloads",
+        "Videos",
+        "Pictures",
+        "Documents",
+        "C:\\",
+        "OneDrive",
+    ];
+    for scale in [1., 1.25, 1.5, 1.75, 2.] {
+        let cell = (32. * scale) as u32;
+        let (width, height) = (8 * cell, 2 * cell);
+        let vp =
+            iced::advanced::graphics::Viewport::with_physical_size(Size::new(width, height), scale);
+        let mut renderer = iced::Renderer::new(iced::Font::DEFAULT, iced::Pixels(16.));
+        let mut rows = column![];
+        for active in [false, true] {
+            let mut strip = row![];
+            for name in labels {
+                strip =
+                    strip.push(container(folder_icon(name, IconSize::Sidebar, active)).center(32));
+            }
+            rows = rows.push(strip);
+        }
+        let mut ui = iced_runtime::UserInterface::build(
+            rows,
+            vp.logical_size(),
+            Default::default(),
+            &mut renderer,
+        );
+        ui.draw(
+            &mut renderer,
+            &workspace_theme(),
+            &iced::advanced::renderer::Style { text_color: TEXT },
+            mouse::Cursor::Unavailable,
+        );
+        let mut pix = tiny_skia::Pixmap::new(width, height).unwrap();
+        let mut mask = tiny_skia::Mask::new(width, height).unwrap();
+        renderer.draw::<&str>(
+            &mut pix.as_mut(),
+            &mut mask,
+            &vp,
+            &[Rectangle::with_size(vp.logical_size())],
+            BAR,
+            &[],
+        );
+        if std::env::var_os("PIXELVOID_CAPTURE").is_some() {
+            std::fs::write(format!("target/icons-{cell}.rgba"), pix.data()).unwrap();
+        }
+        for (i, label) in labels.iter().enumerate() {
+            for state in 0..2 {
+                let visible = |x: u32, y: u32| {
+                    pix.pixel(i as u32 * cell + x, state * cell + y)
+                        .unwrap()
+                        .green()
+                        > 48
+                };
+                let spans = |horizontal: bool| {
+                    (0..cell)
+                        .filter(|&a| {
+                            (0..cell).any(|b| {
+                                if horizontal {
+                                    visible(a, b)
+                                } else {
+                                    visible(b, a)
+                                }
+                            })
+                        })
+                        .collect::<Vec<_>>()
+                };
+                for axis in [true, false] {
+                    let ink = spans(axis);
+                    assert!(
+                        ink.len() >= cell as usize / 3,
+                        "{label} at {scale}x missing strokes"
+                    );
+                    assert!(
+                        ink.windows(2).all(|pair| pair[1] == pair[0] + 1),
+                        "{label} at {scale}x, active {state}, horizontal {axis}: {ink:?}"
+                    );
+                }
+            }
+        }
+    }
 }

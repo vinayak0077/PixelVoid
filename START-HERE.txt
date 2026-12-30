@@ -1,4 +1,4 @@
-PixelVoid 0.2.45   /   Windows x64
+PixelVoid 0.2.47   /   Windows x64
 
 1. Close PixelVoid. Extract all files together. Keep your existing ffmpeg.exe
    beside PixelVoid.exe or on PATH. Do not run from inside the ZIP.

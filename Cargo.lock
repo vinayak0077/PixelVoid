@@ -2204,7 +2204,7 @@ checksum = "13bee6c73da26345c729282832b60b0363cf3dd9f4bfd81d8551b7a1c889a113"
 
 [[package]]
 name = "pixelvoid"
-version = "0.2.45"
+version = "0.2.47"
 dependencies = [
  "iced",
  "iced_runtime",

@@ -1,4 +1,14 @@
-# PixelVoid 0.2.45 handover
+# PixelVoid 0.2.47 handover
+
+## 0.2.47 · 30 December 2026
+
+- Use an explicit icon for the Start menu shortcut and include fallback resources for Windows builds without rc.exe on PATH.
+- Native Windows UI and installation remain unverified.
+
+## 0.2.46 · 30 December 2026
+
+- Render Quick access, drive and folder icons with separate small, list and grid art to keep outlines continuous on scaled displays.
+- Native Windows UI and installation remain unverified.
 
 ## 0.2.45 · 30 December 2026
 

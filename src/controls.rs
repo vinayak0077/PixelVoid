@@ -447,7 +447,7 @@ pub fn content(
         Msg::Open(_) => {
             return (
                 row![
-                    gallery::folder_icon(label, 18, on),
+                    gallery::folder_icon(label, gallery::IconSize::Sidebar, on),
                     text(label.to_owned()).size(size)
                 ]
                 .spacing(8)

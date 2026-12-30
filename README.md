@@ -1,4 +1,4 @@
-# PixelVoid 0.2.45 · Windows x64
+# PixelVoid 0.2.47 · Windows x64
 
 ## Windows keyboard editor
 
@@ -37,7 +37,7 @@ For manual correction, use the diagonal arrows to extend the selected pixels tow
 
 ## Build the optional installer
 
-After Build.cmd produces dist, use NSIS 3 with packaging/setup.nsi. Keep dist clean of personal data and unrelated files. FFmpeg is distributed separately. The release pipeline embeds the icon using a Windows resource compiler.
+After Build.cmd produces dist, use NSIS 3 with packaging/setup.nsi. Keep dist clean of personal data and unrelated files. FFmpeg is distributed separately. The Start menu shortcut uses PixelVoid-Desktop.ico beside the executable. To repair a manually created shortcut, open its Properties, choose Change Icon and select that file. MSVC builds without rc.exe on PATH link packaging/PixelVoid.res. Regenerate this fallback after changing the icon or dialogs with rc.exe /fo packaging\PixelVoid.res packaging\icon.rc from a Developer Command Prompt.
 
 ## Install the update
 

@@ -1,7 +1,7 @@
 Unicode true
 RequestExecutionLevel user
-Name "PixelVoid 0.2.45"
-OutFile "PixelVoid-0.2.45-Setup.exe"
+Name "PixelVoid 0.2.47"
+OutFile "PixelVoid-0.2.47-Setup.exe"
 InstallDir "$LOCALAPPDATA\Programs\PixelVoid"
 Icon "PixelVoid.ico"
 UninstallIcon "PixelVoid.ico"
@@ -19,9 +19,9 @@ Section "PixelVoid (FFmpeg required separately)" Main
  File "..\dist\Checks\PixelVoidChecks.exe"
  SetOutPath "$INSTDIR"
  WriteUninstaller "$INSTDIR\Uninstall.exe"
- CreateShortcut "$SMPROGRAMS\PixelVoid.lnk" "$INSTDIR\PixelVoid.exe"
+ CreateShortcut "$SMPROGRAMS\PixelVoid.lnk" "$INSTDIR\PixelVoid.exe" "" "$INSTDIR\PixelVoid-Desktop.ico" 0
  WriteRegStr HKCU "${KEY}" "DisplayName" "PixelVoid"
- WriteRegStr HKCU "${KEY}" "DisplayVersion" "0.2.45"
+ WriteRegStr HKCU "${KEY}" "DisplayVersion" "0.2.47"
  WriteRegStr HKCU "${KEY}" "InstallLocation" "$INSTDIR"
  WriteRegStr HKCU "${KEY}" "DisplayIcon" "$INSTDIR\PixelVoid.exe"
  WriteRegStr HKCU "${KEY}" "UninstallString" '"$INSTDIR\Uninstall.exe"'
