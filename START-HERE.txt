@@ -1,0 +1,22 @@
+PixelVoid 0.2.45   /   Windows x64
+
+1. Close PixelVoid. Extract all files together. Keep your existing ffmpeg.exe
+   beside PixelVoid.exe or on PATH. Do not run from inside the ZIP.
+2. Run Verify-Windows.cmd to check the listed files, then Check-Windows.cmd
+   for offline software tests. Neither check verifies publisher identity.
+   Check executable signatures separately in Windows file properties.
+3. Start PixelVoid.exe. Select an image or a short SDR video. Draw a region.
+   Choose Remove watermark (F3), Compare (F4), then Export copy (F8).
+   F2 returns to the original. F6 toggles the inspector.
+4. The optional LaMa model is managed in Settings > AI models. You can
+   import a supported file or explicitly request a download. Start with
+   Benchmark CPU, then try Benchmark DirectML on compatible hardware.
+5. To reduce small frame-to-frame variations, choose LaMa on a video,
+   then Motion > AI smoothing. Check a short exported clip before a long
+   job. The preview is a single frame. CPU video repair can be very slow.
+
+No FFmpeg binary or model weights are bundled. See README.md for details.
+
+Optional local hardware report. Open a terminal in this folder and run
+.\Check-Windows.cmd --report
+Allow several minutes with LaMa installed. Review PixelVoid-Diagnostics-*.txt.

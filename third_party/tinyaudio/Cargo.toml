@@ -1,0 +1,11 @@
+# PixelVoid uses the Windows backend only.
+[package]
+name="tinyaudio"
+version="1.1.0"
+edition="2021"
+license="MIT"
+[dependencies]
+winapi={version="0.3.9",features=["minwindef","winnt","windef","winuser","dsound","synchapi","winbase","handleapi"]}
+
+[features]
+impl-default=[]

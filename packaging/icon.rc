@@ -1,0 +1,72 @@
+1 ICON "packaging/PixelVoid.ico"
+
+301 DIALOGEX 0, 0, 306, 260
+STYLE 0x80C808C8
+CAPTION "PixelVoid - Keyboard editor"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT "&Status", -1, 8, 7, 100, 10
+    EDITTEXT 101, 8, 18, 290, 30, 0x50310844
+    LTEXT "&Commands", -1, 8, 53, 190, 10
+    LISTBOX 102, 8, 65, 290, 72, 0x50A10101
+    DEFPUSHBUTTON "&Run command", 1, 8, 139, 88, 15
+    LTEXT "&File path", -1, 8, 160, 110, 10
+    EDITTEXT 103, 8, 172, 222, 14, 0x50810080
+    PUSHBUTTON "&Open", 104, 235, 172, 63, 14
+    LTEXT "Left (&X)", -1, 8, 193, 64, 10
+    EDITTEXT 110, 8, 205, 64, 14, 0x50812000
+    LTEXT "Top (&Y)", -1, 82, 193, 64, 10
+    EDITTEXT 111, 82, 205, 64, 14, 0x50812000
+    LTEXT "&Width", -1, 156, 193, 64, 10
+    EDITTEXT 112, 156, 205, 64, 14, 0x50812000
+    LTEXT "&Height", -1, 230, 193, 68, 10
+    EDITTEXT 113, 230, 205, 68, 14, 0x50812000
+    PUSHBUTTON "&Add rectangle", 105, 8, 232, 88, 17
+    PUSHBUTTON "&Move selected", 106, 104, 232, 88, 17
+    PUSHBUTTON "Close", 2, 235, 232, 63, 17
+END
+
+302 DIALOGEX 0, 0, 306, 198
+STYLE 0x80C808C8
+CAPTION "PixelVoid - Keyboard actions"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT "&Status at opening", -1, 8, 7, 180, 10
+    EDITTEXT 101, 8, 18, 290, 46, 0x50310844
+    LTEXT "&Commands", -1, 8, 70, 190, 10
+    LISTBOX 102, 8, 82, 290, 82, 0x50A10101
+    DEFPUSHBUTTON "&Run command", 1, 8, 173, 88, 16
+    PUSHBUTTON "Close", 2, 235, 173, 63, 16
+END
+303 DIALOGEX 0, 0, 306, 241
+STYLE 0x80C808C8
+CAPTION "PixelVoid - Export"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT "&Status", -1, 8, 7, 180, 10
+    EDITTEXT 101, 8, 18, 290, 46, 0x50310844
+    LTEXT "&Commands", -1, 8, 70, 190, 10
+    LISTBOX 102, 8, 82, 290, 58, 0x50A10101
+    LTEXT "&Folder", -1, 8, 147, 200, 10
+    EDITTEXT 114, 8, 159, 290, 14, 0x50810080
+    LTEXT "File &name (optional)", -1, 8, 178, 200, 10
+    EDITTEXT 115, 8, 190, 290, 14, 0x50810080
+    DEFPUSHBUTTON "&Run command", 1, 8, 215, 88, 16
+    PUSHBUTTON "Close", 2, 235, 215, 63, 16
+END
+
+304 DIALOGEX 0, 0, 306, 226
+STYLE 0x80C808C8
+CAPTION "PixelVoid - Files and commands"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT "&Status at opening", -1, 8, 7, 180, 10
+    EDITTEXT 101, 8, 18, 290, 46, 0x50310844
+    LTEXT "&Commands", -1, 8, 70, 190, 10
+    LISTBOX 102, 8, 82, 290, 72, 0x50A10101
+    LTEXT "&File path", -1, 8, 160, 110, 10
+    EDITTEXT 103, 8, 172, 222, 14, 0x50810080
+    PUSHBUTTON "&Use file", 104, 235, 172, 63, 14
+    DEFPUSHBUTTON "&Run command", 1, 8, 199, 88, 16
+    PUSHBUTTON "Close", 2, 235, 199, 63, 16
+END

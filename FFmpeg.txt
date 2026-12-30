@@ -1,0 +1,9 @@
+PixelVoid runs FFmpeg as a separate executable for media decoding, filtering and encoding.
+FFmpeg is copyright the FFmpeg developers. This Windows binary is a GPL build.
+See FFmpeg-GPL-3.txt. For build details use ffmpeg.exe -buildconf and -L.
+Project and source https://ffmpeg.org/
+Upstream release source https://ffmpeg.org/releases/ffmpeg-9.0.2.tar.xz
+Unmodified binary (renamed ffmpeg.exe) from imageio-ffmpeg 0.8.2 win_amd64
+https://pypi.org/project/imageio-ffmpeg/0.8.2/
+Wheel SHA-256 c5d528e1daa9c17c71d7a600c31e1a0983ca739a20dd014159b2b7431b0b1ea7
+This is a local test build. Before public redistribution, provide corresponding build sources, including external libraries and build scripts, or distribute PixelVoid separately and let users supply FFmpeg.

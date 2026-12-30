@@ -1,0 +1,22 @@
+[package]
+name="pixelvoid"
+version="0.2.45"
+edition="2021"
+
+[dependencies]
+ort={version="=2.0.0-rc.10",default-features=false,features=["load-dynamic"]}
+serde={version="1",features=["derive"]}
+serde_json="1"
+sha2="0.10"
+iced={version="0.13.1",default-features=false,features=["advanced","tiny-skia","canvas","image-without-codecs","tokio","fira-sans"]}
+[profile.release]
+strip=true
+opt-level=2
+
+[dev-dependencies]
+iced_runtime="0.13.2"
+tiny-skia={version="0.11.4",default-features=false,features=["std"]}
+
+[target.'cfg(windows)'.dependencies]
+tinyaudio={path="third_party/tinyaudio"}
+windows-sys={version="0.61.2", features=["Win32_Storage_FileSystem","Win32_System_SystemInformation","Win32_System_ProcessStatus","Win32_System_Threading"]}
