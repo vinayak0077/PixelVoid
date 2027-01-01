@@ -1792,21 +1792,10 @@ fn action(label: &str, m: Msg, on: bool) -> Element<'static, Msg> {
     }
 }
 fn mark() -> Element<'static, Msg> {
-    let tile = |c| {
-        container(horizontal_space())
-            .width(7)
-            .height(7)
-            .style(move |_| w::container::Style {
-                border: iced::border::rounded(2),
-                ..bg(c)
-            })
-    };
-    column![
-        row![tile(CYAN), tile(cyan_tint(0.44))].spacing(3),
-        row![tile(cyan_tint(0.44)), tile(CYAN)].spacing(3)
-    ]
-    .spacing(3)
-    .into()
+    let logo = w::image::Handle::from_rgba(
+        128, 128, include_bytes!("../packaging/orbit.rgba").to_vec(),
+    );
+    iced::widget::image(logo).width(48).height(48).into()
 }
 fn heading(label: &str, size: u16) -> w::Text<'static> {
     let mut font = if cfg!(windows) {
